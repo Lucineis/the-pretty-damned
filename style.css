@@ -156,7 +156,7 @@ dialog::backdrop{background:#140302cc}
 .hero .title{padding-top:68px}
 
 /* painted Hell behind the title */
-.hero .title{position:relative;overflow:hidden;isolation:isolate;text-align:center;background:radial-gradient(60% 46% at 50% 54%,#1c0304d9,#1c030400),url(img/hero.jpg) 50% 14%/cover #2b0806}
+.hero .title{position:relative;overflow:hidden;isolation:isolate;text-align:center;background:#2b0806}
 .hero h1{color:#ffab5c;text-shadow:0 0 18px #1c0304,0 0 40px #1c0304,0 3px 0 #5a0d08}.title p{margin-inline:auto;text-shadow:0 0 6px #1c0304,0 0 14px #1c0304,0 1px 2px #1c0304}
 .sparks{position:absolute;inset:0;z-index:-1;pointer-events:none}.sparks i{position:absolute;bottom:-8px;width:4px;height:4px;border-radius:50%;background:#ffc25e;box-shadow:0 0 8px 2px #ff8a2e;animation:spark 8s linear infinite}
 @keyframes spark{0%{transform:none;opacity:0}12%{opacity:1}60%{transform:translate(22px,-52svh)}100%{transform:translate(-14px,-96svh) scale(.3);opacity:0}}
@@ -178,3 +178,6 @@ dialog::backdrop{background:#140302cc}
 @media(max-width:859px){.tier{position:sticky;bottom:.6rem;z-index:3}}
 @media(min-width:860px){.shaft{grid-template-columns:minmax(0,34rem) 1fr;gap:3.4rem;align-items:center}.tier{padding:2rem 2.1rem 2.2rem}.tier h3{font-size:3.4rem}}
 @media(prefers-reduced-motion:reduce){.sparks{display:none}}
+
+.title .scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%;z-index:-2}
+.title::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 46% at 50% 54%,#1c0304d9,#1c030400);pointer-events:none}
