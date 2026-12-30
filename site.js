@@ -1,0 +1,63 @@
+const $=(s,r=document)=>r.querySelector(s),by=id=>MEN.find(m=>m.id===id);
+const HOLE='<svg viewBox="0 0 40 56" aria-hidden="true"><rect x="1.500" y="1.500" width="37" height="53" fill="none" stroke="currentColor" stroke-width="3"/><g class="slot"><path fill="currentColor" d="M20 14a7 7 0 0 1 3.500 13L27 43H13l3.500-16A7 7 0 0 1 20 14z"/></g></svg>';
+const short=m=>m.id==="king"?"The King":m.name;
+
+$(".strata").innerHTML=MEN.map((m,i)=>`<a class="${m.id}" href="#level-${i+1}" aria-label="Level ${i+1}, ${m.name}"><img src="img/men/${m.id}-eyes.webp" alt=""><b>${short(m)}</b></a>`).join("");
+$("#levels").innerHTML=MEN.map((m,i)=>`<section class="level ${m.id}" id="level-${i+1}" data-n="${i+1}"><div class="face"><img src="img/men/${m.id}.webp" alt="${m.name}, ${m.title}" width="960" height="1440" ${i>1?'loading="lazy"':""}></div><div class="words"><h2>${m.name}</h2><p class="who">${m.title}. Level ${i+1}, ${m.place}.</p><p class="hook">${m.hook}</p><p class="where">${m.place_text}</p><button class="go" data-man="${m.id}">Meet ${m.last?"the King":m.name}</button></div></section>`).join("");
+
+// Small button that says how deep you are and takes you back to the top
+const lift=$(".lift");
+new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)lift.hidden=true}).observe($(".hero"));
+const at=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const s=e.target,n=s.dataset.n;lift.hidden=false;lift.className="lift "+(n?MEN[n-1].id:"dragan");lift.textContent=n?`Level ${n}, go back up`:"Go back up"}},{rootMargin:"-50% 0px -50% 0px"});
+document.querySelectorAll(".level,.part").forEach(s=>at.observe(s));
+
+// The girls' pictures: any of .jpg .png .webp .jpeg works. The keyhole stays until one is found.
+const found={};
+function pic(path,cb){if(path in found){found[path]&&cb(found[path]);return}
+ const ext=["jpg","png","webp","jpeg"];let i=0;const t=new Image;t.onload=()=>{found[path]=t.src;cb(t.src)};t.onerror=()=>++i<ext.length?t.src=`img/${path}.${ext[i]}`:found[path]="";t.src=`img/${path}.${ext[0]}`}
+
+document.addEventListener("click",e=>{const b=e.target.closest("[data-man]");if(b)location.hash=b.dataset.man});
+const ties=m=>`<ul class="ties">${Object.entries(m.ties).map(([k,v])=>`<li><button data-man="${k}">${by(k).name}</button><br>${v}</li>`).join("")}</ul>`;
+const list=(a,f)=>a.length<2?a.map(f).join(""):a.slice(0,-1).map(f).join(", ")+" and "+f(a.at(-1));
+const also=m=>{const l=MEN.filter(o=>o.ties[m.id]&&!m.ties[o.id]);return l.length?`<p class="also">Also mixed up with ${list(l,o=>`<button data-man="${o.id}">${o.last?"the King":o.name}</button>`)}.</p>`:""};
+
+const dlg=$("#prof");let home=0;
+function show(){const m=by(location.hash.slice(1));if(!m){dlg.open&&dlg.close();return}
+ const link=(window.BOT_LINKS||{})[m.id],n=MEN.indexOf(m)+1;
+ dlg.className=m.id;
+ dlg.innerHTML=`<div class="bar"><button class="close">Close</button></div><div class="prof"><div class="pic"><img src="img/men/${m.id}.webp" alt="${m.name}"></div><div class="info">
+ <h2 id="pname" tabindex="-1" autofocus>${m.name}</h2><p class="sub">${m.title}. Looks ${m.age}.</p><p class="hook">${m.hook}</p><p class="about">${m.about}</p>
+ ${m.last?'<p class="warn">Play him last. His story gives away what he did to everybody else.</p>':""}
+ ${link?`<a class="go" href="${encodeURI(link)}" target="_blank" rel="noopener">Play ${m.last?"the King":m.name}</a>`:""}
+ <p class="quote">“${m.quote.replaceAll("'","’")}”</p>
+ <h3>Who you are</h3><div class="girl"><div class="pic girlpic">${HOLE}</div><div><b>${m.girl.name}</b><p>${m.you}.</p><p>${m.girl.look}.</p><p>Comes with ${m.girl.pet}.</p></div></div>
+ <h3>${m.place}</h3><p class="about">His gate's on level ${n}, and his key's ${m.key}. You'll also meet:</p><ul class="house">${m.house.map(h=>`<li>${h}</li>`).join("")}</ul>
+ <h3>Tangled up with</h3>${ties(m)}${also(m)}
+ <button class="copy">Copy the link to this page</button></div></div>`;
+ pic("girls/"+m.id,src=>{const p=$(".girlpic",dlg);if(!p||dlg.className!==m.id||$("img",p))return;p.innerHTML=`<img src="${src}" alt="${m.girl.name}">`});
+ if(!dlg.open){home=scrollY;dlg.showModal()}dlg.scrollTop=0;document.title=m.name+" | The Pretty Damned"}
+dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest(".close"))dlg.close();
+ const c=e.target.closest(".copy");if(c){const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>c.textContent="Link copied",()=>prompt("Copy this link:",u))}});
+dlg.addEventListener("close",()=>{document.title="The Pretty Damned";if(by(location.hash.slice(1)))history.replaceState(null,"",location.pathname+location.search);scrollTo({top:home,behavior:"instant"})});
+addEventListener("hashchange",show);show();
+
+const mb=$(".mood");
+function mood(k){mb.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
+ $(".picks").innerHTML=`<p>${MOODS[k][1]}</p><ul>${MEN.filter(m=>m.moods.includes(k)&&!m.last).map(m=>`<li><button data-man="${m.id}"><img src="img/men/${m.id}-face.webp" alt="" loading="lazy"><span><b>${m.name}</b>${m.hook}</span></button></li>`).join("")}</ul>`}
+for(const k in MOODS){const b=document.createElement("button");b.dataset.k=k;b.textContent=MOODS[k][0];b.onclick=()=>mood(k);mb.append(b)}mood("laugh");
+
+// The men in the order you'd meet them going down, with a line for every tie
+const NS="http://www.w3.org/2000/svg",ws=$("#websvg"),Y=i=>42+i*79,seen=new Set;
+MEN.forEach((m,i)=>{for(const k in m.ties){const j=MEN.indexOf(by(k)),key=[i,j].sort().join();if(seen.has(key))continue;seen.add(key);
+ const l=document.createElementNS(NS,"path"),a=Math.min(i,j),b=Math.max(i,j),bulge=175+(b-a)*21;l.setAttribute("d",`M200 ${Y(a)}C${bulge+60} ${Y(a)} ${bulge+60} ${Y(b)} 200 ${Y(b)}`);l.setAttribute("class","tie");l.dataset.k=key;ws.append(l)}});
+const linked=(a,b)=>seen.has([a,b].sort().join());
+MEN.forEach((m,i)=>{const g=document.createElementNS(NS,"g");g.setAttribute("class","node");g.setAttribute("role","button");g.setAttribute("tabindex","0");g.setAttribute("aria-label",m.name);g.setAttribute("transform",`translate(36 ${Y(i)})`);
+ g.innerHTML=`<rect x="-36" y="-39" width="205" height="78" fill="transparent"/><clipPath id="c${i}"><circle r="31"/></clipPath><image href="img/men/${m.id}-face.webp" x="-31" y="-31" width="62" height="62" clip-path="url(#c${i})"/><circle r="31"/><text x="46" y="9">${short(m)}</text>`;
+ const f=()=>web(i);g.addEventListener("click",f);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}});ws.append(g)});
+function web(n){ws.querySelectorAll(".tie").forEach(l=>l.classList.toggle("on",l.dataset.k.split(",").includes(""+n)));
+ ws.querySelectorAll(".node").forEach((g,i)=>{g.classList.toggle("on",i===n);g.classList.toggle("dim",i!==n&&!linked(n,i))});
+ $(".webtext").innerHTML=`<h3>${MEN[n].name}</h3>${ties(MEN[n])}${also(MEN[n])}`}
+web(0);
+
+$(".secrets").innerHTML=SECRETS.map(([id,q,a])=>`<button class="door ${id}" aria-expanded="false">${HOLE}<span><b>${q}</b><span class="cover">Spoils ${by(id).last?"the King":by(id).name}. Tap to open it.</span><span class="truth">${a}</span></span></button>`).join("");
+$(".secrets").addEventListener("click",e=>{const d=e.target.closest(".door");if(d)d.setAttribute("aria-expanded",d.getAttribute("aria-expanded")!=="true")});
