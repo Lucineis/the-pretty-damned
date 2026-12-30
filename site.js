@@ -30,11 +30,10 @@ function show(){const m=by(location.hash.slice(1));if(!m){dlg.open&&dlg.close();
  ${m.last?'<p class="warn">Play him last. His story gives away what he did to everybody else.</p>':""}
  ${link?`<a class="go" href="${encodeURI(link)}" target="_blank" rel="noopener">Play ${m.last?"the King":m.name}</a>`:""}
  <p class="quote">“${m.quote.replaceAll("'","’")}”</p>
- <h3>Who you are</h3><div class="girl"><div class="pic girlpic">${HOLE}</div><div><b>${m.girl.name}</b><p>${m.you}.</p><p>${m.girl.look}.</p><p>Comes with ${m.girl.pet}.</p></div></div>
+
  <h3>${m.place}</h3><p class="about">His gate's on level ${n}, and his key's ${m.key}. You'll also meet:</p><ul class="house">${m.house.map(h=>`<li>${h}</li>`).join("")}</ul>
  <h3>Tangled up with</h3>${ties(m)}${also(m)}
  <button class="copy">Copy the link to this page</button></div></div>`;
- pic("girls/"+m.id,src=>{const p=$(".girlpic",dlg);if(!p||dlg.className!==m.id||$("img",p))return;p.innerHTML=`<img src="${src}" alt="${m.girl.name}">`});
  if(!dlg.open){home=scrollY;dlg.showModal()}dlg.scrollTop=0;document.title=m.name+" | The Pretty Damned"}
 dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest(".close"))dlg.close();
  const c=e.target.closest(".copy");if(c){const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>c.textContent="Link copied",()=>prompt("Copy this link:",u))}});
