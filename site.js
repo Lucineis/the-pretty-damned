@@ -5,6 +5,12 @@ const short=m=>m.id==="king"?"The King":m.name;
 $(".strata").innerHTML=MEN.map((m,i)=>`<a class="${m.id}" href="#level-${i+1}" aria-label="Level ${i+1}, ${m.name}"><img src="img/men/${m.id}-eyes.webp" alt=""><b>${short(m)}</b></a>`).join("");
 $("#levels").innerHTML=MEN.map((m,i)=>`<section class="level ${m.id}" id="level-${i+1}" data-n="${i+1}"><div class="face"><img src="img/men/${m.id}.webp" alt="${m.name}, ${m.title}" width="960" height="1440" ${i>1?'loading="lazy"':""}></div><div class="words"><h2>${m.name}</h2><p class="who">${m.title}. Level ${i+1}, ${m.place}.</p><p class="hook">${m.hook}</p><p class="where">${m.place_text}</p><button class="go" data-man="${m.id}">Meet ${m.last?"the King":m.name}</button></div></section>`).join("");
 
+// The map: each level is a strip of the painting, and these are where the strips start, out of 1536
+{const Y=[4,176,332,494,696,868,1054,1256,1532],box=$(".tier"),tiers=$(".tiers"),name=m=>m.last?"the King":m.name;
+ const go=i=>{const m=MEN[i];tiers.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-pressed",k===i));box.className="tier "+m.id;
+  box.innerHTML=`<p class="n">Level ${i+1}</p><h3>${m.place}</h3><p>${m.place_text}</p><button class="go" data-man="${m.id}">Meet ${name(m)}</button>`};
+ MEN.forEach((m,i)=>{const b=document.createElement("button");b.style.top=Y[i]/15.36+"%";b.style.height=(Y[i+1]-Y[i]-4)/15.36+"%";b.setAttribute("aria-label",`Level ${i+1}, ${m.place}`);b.onclick=()=>go(i);tiers.append(b)});go(0)}
+
 // Small button that says how deep you are and takes you back to the top
 const lift=$(".lift");
 new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)lift.hidden=true}).observe($(".hero"));
