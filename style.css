@@ -195,3 +195,5 @@ dialog::backdrop{background:#140302cc}
 #ninth .level{animation:open9 .9s ease-out}
 @keyframes open9{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 @media(prefers-reduced-motion:reduce){#crack .glow,#ninth .level{animation:none}#crack .glow{opacity:.5}}
+/* tapping fast is just tapping: no double-tap zoom on phones (pinching still works) */
+html,a,button,summary,label,input,[role=button]{touch-action:manipulation}
