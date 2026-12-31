@@ -130,3 +130,14 @@ body .charm.left{align-items:flex-end!important;left:auto!important;right:1.250r
 }
 @media(prefers-reduced-motion:reduce){.crest .lit{animation:none}.fx{display:none}}
 body .charm.left>:not(svg){position:relative;left:auto;right:0;transform:none;margin:0;width:max-content;max-width:8.500rem;align-self:flex-end;flex:none}
+
+
+/* === nights only: no white sections, easy on the eyes in a dark room === */
+.king{--bg:#14271c;--ink:#ecf4e6;--hot:#f3d28a}.part{background:#14271c;color:#ecf4e6;--bg:#14271c;--ink:#ecf4e6;--hot:#f3d28a}
+.level.king{background:radial-gradient(34rem 26rem at 50% 78%,#35573f,transparent 72%),var(--pat) 50% 0/var(--ps),var(--bg)}
+#start{background:radial-gradient(50rem 30rem at 50% 0,#35573f,transparent 75%),var(--pat) 50% 0/var(--ps),#14271c}
+.level.king .face{background:#1d3527}
+.king .words{background:var(--cor) 9px 9px/54px no-repeat,linear-gradient(#20382a,#14271c);box-shadow:0 0 0 1px #b98a3c,0 0 0 5px #20382a,0 0 0 7px #a8792a,0 18px 40px #0008}
+.king .words h2,.king .info h2{background-image:linear-gradient(180deg,#fff3cc,#f3d28a 50%,#c08a35 62%,#ffe6ad)}
+.mood button{background:#20382a;color:#ecf4e6;border-color:#f3d28a;box-shadow:0 0 0 1.500px #a8792a,inset 0 0 0 3px #20382a,inset 0 0 0 4px #a8792a66}.mood button[aria-pressed=true]{background:#f3d28a;color:#14271c;box-shadow:0 0 0 1.500px #a8792a,inset 0 0 0 3px #f3d28a,inset 0 0 0 4px #7d540a}
+.door.king{color:#ecf4e6}.king .info .quote{background:#20382a}
