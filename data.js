@@ -75,3 +75,12 @@ window.SECRETS=[
 ["thomas","Who's giving Thomas his orders?","The King. The war's been over for three hundred years. The people in the other trench are only trying to get out."],
 ["king","What's in the shed?","It isn't a shed. It's the way out. Hell was only ever meant to be a porch, where you could sit down before you went home. Everybody kept leaving him, so he locked the gate."]
 ];
+
+// There isn't a ninth level. Everybody will tell you so.
+window.NINTH={id:"tobias",name:"Tobias",title:"The Forgotten",age:41,place:"Lost Property",key:"clear glass",ninth:true,
+ hook:"He's the nicest man in Hell, and nobody's ever heard of him.",
+ place_text:"Everything that anyone ever forgot ends up here: umbrellas, odd socks, starships, teddy bears, old gods, and the word on the tip of your tongue. It goes on for miles, and somebody's left the lamps on.",
+ about:"You fell asleep on the last shuttle home, and the crew forgot you were on it. So you've been handed in at Lost Property, with a paper ticket on your collar. Tobias runs the place, and you're the first person in two hundred years who can see him. He's thrilled. He's made toast. There's just one catch: every time a door shuts between you, you forget him completely, and he's got to start all over again. He's getting very good at it.",
+ quote:"Hello. I'm Tobias. We've met. You like me.",
+ house:["Agatha, a goddess who's a foot tall now and does the filing","Lord Wobbles, a nine-foot imaginary friend with lovely manners","The Moths, who eat whatever nobody remembers","Toast, a flamethrower somebody left on a bus"],
+ ties:{dragan:"Sets out one cup too many every morning, and gets cross about it.",rocco:"Keeps a seat empty in the front row. Couldn't tell you why.",solomon:"Once made a very good lamp for somebody. Can't think who.",remiel:"Has a green scarf that he won't throw out. It isn't his.",octavian:"Pays “T.” a shilling every quarter. It's driving him mad.",rafe:"His hounds wag their tails at nobody.",thomas:"Reports one man missing every morning.",king:"Has an empty chair at his table. He hates it."}};

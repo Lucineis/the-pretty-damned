@@ -1,9 +1,16 @@
-const $=(s,r=document)=>r.querySelector(s),by=id=>MEN.find(m=>m.id===id);
+const $=(s,r=document)=>r.querySelector(s),by=id=>[...MEN,NINTH].find(m=>m.id===id);
 const HOLE='<svg viewBox="0 0 40 56" aria-hidden="true"><rect x="1.500" y="1.500" width="37" height="53" fill="none" stroke="currentColor" stroke-width="3"/><g class="slot"><path fill="currentColor" d="M20 14a7 7 0 0 1 3.500 13L27 43H13l3.500-16A7 7 0 0 1 20 14z"/></g></svg>';
 const short=m=>m.id==="king"?"The King":m.name;
 
 $(".strata").innerHTML=MEN.map((m,i)=>`<a class="${m.id}" href="#level-${i+1}" aria-label="Level ${i+1}, ${m.name}"><img src="img/men/${m.id}-eyes.webp" alt=""><b>${short(m)}</b></a>`).join("");
 $("#levels").innerHTML=MEN.map((m,i)=>`<section class="level ${m.id}" id="level-${i+1}" data-n="${i+1}"><div class="face"><img src="img/men/${m.id}.webp" alt="${m.name}, ${m.title}" width="960" height="1440" ${i>1?'loading="lazy"':""}></div><div class="words"><h2>${m.name}</h2><p class="who">${m.title}. Level ${i+1}, ${m.place}.</p><p class="hook">${m.hook}</p><p class="where">${m.place_text}</p><button class="go" data-man="${m.id}">Meet ${m.last?"the King":m.name}</button></div></section>`).join("");
+
+// The crack under the King's garden. The page forgets Tobias every time you leave. He remembers how often you've been.
+{const c=$("#crack"),box=$("#ninth");c.onclick=()=>{if(box.hidden){let k=0;try{k=+localStorage.getItem("tobias")||0;localStorage.setItem("tobias",k+1)}catch(e){}
+  const hi=k?`“Hello. I'm Tobias. You've found me ${k===1?"once":k===2?"twice":k+" times"} before. You won't remember.”`:"“Hello. Oh, my goodness. Can you see me?”",m=NINTH;
+  box.innerHTML=`<section class="level tobias" id="level-9" data-n="9"><div class="face"><img src="img/men/tobias.webp" alt="${m.name}, ${m.title}" width="960" height="1440"></div><div class="words"><h2>${m.name}</h2><p class="who">${m.title}. Level 9, ${m.place}.</p><p class="hook">${hi.replaceAll("'","’")}</p><p class="where">${m.hook} ${m.place_text}</p><button class="go" data-man="tobias">Meet Tobias</button></div></section>`;
+  box.hidden=false;c.setAttribute("aria-expanded","true");at.observe($("#level-9"))}
+ $("#level-9").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}}
 
 // The map: each level is a strip of the painting, and these are where the strips start, out of 1536
 {const Y=[4,176,332,494,696,868,1054,1256,1532],box=$(".tier"),tiers=$(".tiers"),name=m=>m.last?"the King":m.name;
@@ -14,7 +21,7 @@ $("#levels").innerHTML=MEN.map((m,i)=>`<section class="level ${m.id}" id="level-
 // Small button that says how deep you are and takes you back to the top
 const lift=$(".lift");
 new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)lift.hidden=true}).observe($(".hero"));
-const at=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const s=e.target,n=s.dataset.n;lift.hidden=false;lift.className="lift "+(n?MEN[n-1].id:"dragan");lift.textContent=n?`Level ${n}, go back up`:"Go back up"}},{rootMargin:"-50% 0px -50% 0px"});
+const at=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const s=e.target,n=s.dataset.n;lift.hidden=false;lift.className="lift "+(n?(MEN[n-1]||NINTH).id:"dragan");lift.textContent=n==9?"There is no level 9":n?`Level ${n}, go back up`:"Go back up"}},{rootMargin:"-50% 0px -50% 0px"});
 document.querySelectorAll(".level,.part").forEach(s=>at.observe(s));
 
 // The girls' pictures: any of .jpg .png .webp .jpeg works. The keyhole stays until one is found.
@@ -29,16 +36,17 @@ const also=m=>{const l=MEN.filter(o=>o.ties[m.id]&&!m.ties[o.id]);return l.lengt
 
 const dlg=$("#prof");let home=0;
 function show(){const m=by(location.hash.slice(1));if(!m){dlg.open&&dlg.close();return}
- const link=(window.BOT_LINKS||{})[m.id],n=MEN.indexOf(m)+1;
+ const link=(window.BOT_LINKS||{})[m.id],n=m.ninth?9:MEN.indexOf(m)+1;
  dlg.className=m.id;
  dlg.innerHTML=`<div class="bar"><button class="close">Close</button></div><div class="prof"><div class="pic"><img src="img/men/${m.id}.webp" alt="${m.name}"></div><div class="info">
  <h2 id="pname" tabindex="-1" autofocus>${m.name}</h2><p class="sub">${m.title}. Looks ${m.age}.</p><p class="hook">${m.hook}</p><p class="about">${m.about}</p>
  ${m.last?'<p class="warn">Play him last. His story gives away what he did to everybody else.</p>':""}
+ ${m.ninth?'<p class="warn">Play him after the King. He gives away the King\'s biggest secret.</p>':""}
  ${link?`<a class="go" href="${encodeURI(link)}" target="_blank" rel="noopener">Play ${m.last?"the King":m.name}</a>`:""}
  <p class="quote">“${m.quote.replaceAll("'","’")}”</p>
 
- <h3>${m.place}</h3><p class="about">His gate's on level ${n}, and his key's ${m.key}. You'll also meet:</p><ul class="house">${m.house.map(h=>`<li>${h}</li>`).join("")}</ul>
- <h3>Tangled up with</h3>${ties(m)}${also(m)}
+ <h3>${m.place}</h3><p class="about">${m.ninth?`He's on level nine, which isn't there, and his key's ${m.key}.`:`His gate's on level ${n}, and his key's ${m.key}.`} You'll also meet:</p><ul class="house">${m.house.map(h=>`<li>${h}</li>`).join("")}</ul>
+ <h3>${m.ninth?"The ones who forgot him":"Tangled up with"}</h3>${ties(m)}${also(m)}
  <button class="copy">Copy the link to this page</button></div></div>`;
  if(!dlg.open){home=scrollY;dlg.showModal()}dlg.scrollTop=0;document.title=m.name+" | The Pretty Damned"}
 dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest(".close"))dlg.close();

@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#2b0806">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%232b0806'/><path fill='%23ff9a3c' d='M16 5a6 6 0 0 1 3 11.200L22 27H10l3-10.800A6 6 0 0 1 16 5z'/></svg>">
 <link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header class="hero" id="top">
@@ -30,6 +30,8 @@
 <p class="jump"><a href="#map">The map</a><a href="#start">Where to start</a><a href="#web">Who's tangled up with who</a><a href="#secrets">Secrets</a></p>
 </div></section>
 <div id="levels"></div>
+<button id="crack" aria-expanded="false" aria-controls="ninth" aria-label="A crack in the ground"><svg viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path class="glow" d="M0 24.9 20 22.4 40 27.6 60 22.5 80 21.7 100 27.4 120 36.9 140 33.9 160 33.8 180 23.8 200 28.5 220 24.7 240 22.1 260 19.8 280 23.9 300 36.9 320 34.5 340 32.1 360 32.4 380 22.8 400 24.4 420 30.7 440 31.2 460 35.3 480 32.5 500 17.1 520 26.3 540 28.8 560 24.9 580 23.3 600 27.5 620 18.0 640 34.2 660 34.4 680 27.0 700 23.8 720 34.3 740 29.9 760 35.8 780 34.7 800 29.4 820 27.2 840 29.5 860 27.8 880 23.6 900 26.1 920 35.2 940 20.7 960 21.3 980 31.9 1000 25.9L1000 26.7 980 32.7 960 22.2 940 22.1 920 35.9 900 27.0 880 25.3 860 29.4 840 32.3 820 29.9 800 31.2 780 39.3 760 37.7 740 33.4 720 40.3 700 28.4 680 34.9 660 39.0 640 39.5 620 25.0 600 30.5 580 26.9 560 32.1 540 38.1 520 36.9 500 26.1 480 38.0 460 38.5 440 36.1 420 34.0 400 28.3 380 28.7 360 36.7 340 36.4 320 39.7 300 40.2 280 28.5 260 24.6 240 27.1 220 28.1 200 33.0 180 27.0 160 36.1 140 35.9 120 38.2 100 29.8 80 23.6 60 25.0 40 28.6 20 23.5 0 25.8z"/><path d="M0 24.9 20 22.4 40 27.6 60 22.5 80 21.7 100 27.4 120 36.9 140 33.9 160 33.8 180 23.8 200 28.5 220 24.7 240 22.1 260 19.8 280 23.9 300 36.9 320 34.5 340 32.1 360 32.4 380 22.8 400 24.4 420 30.7 440 31.2 460 35.3 480 32.5 500 17.1 520 26.3 540 28.8 560 24.9 580 23.3 600 27.5 620 18.0 640 34.2 660 34.4 680 27.0 700 23.8 720 34.3 740 29.9 760 35.8 780 34.7 800 29.4 820 27.2 840 29.5 860 27.8 880 23.6 900 26.1 920 35.2 940 20.7 960 21.3 980 31.9 1000 25.9L1000 26.7 980 32.7 960 22.2 940 22.1 920 35.9 900 27.0 880 25.3 860 29.4 840 32.3 820 29.9 800 31.2 780 39.3 760 37.7 740 33.4 720 40.3 700 28.4 680 34.9 660 39.0 640 39.5 620 25.0 600 30.5 580 26.9 560 32.1 540 38.1 520 36.9 500 26.1 480 38.0 460 38.5 440 36.1 420 34.0 400 28.3 380 28.7 360 36.7 340 36.4 320 39.7 300 40.2 280 28.5 260 24.6 240 27.1 220 28.1 200 33.0 180 27.0 160 36.1 140 35.9 120 38.2 100 29.8 80 23.6 60 25.0 40 28.6 20 23.5 0 25.8z"/></svg></button>
+<div id="ninth" hidden></div>
 <section class="deep" id="map"><div class="wrap"><h2>All the way down</h2><p class="lede">Eight levels, stacked up on top of each other. Tap one to look inside.</p><div class="shaft"><div class="tiers" role="group" aria-label="Hell, level by level"><img src="img/map.jpg" width="1024" height="1536" alt="" loading="lazy"></div><div class="tier" aria-live="polite"></div></div></div></section>
 <section class="part" id="start"><div class="wrap"><h2>Where to start</h2><p class="lede">You can play them in any order, with one rule: save the King for last.</p><div class="mood" role="group" aria-label="Pick a mood"></div><div class="picks" aria-live="polite"></div></div></section>
 <section class="part web" id="web"><div class="wrap"><h2>Who's tangled up with who</h2><p class="lede">They fight like brothers, and not one of them would admit to it. Tap a man to see his friends, his enemies and his debts.</p><div class="webbox"><svg id="websvg" viewBox="0 0 380 640" role="group" aria-label="How the men are connected"></svg><div class="webtext" aria-live="polite"></div></div></div></section>
@@ -38,6 +40,6 @@
 <footer><div class="wrap"><p>The Pretty Damned is a series of roleplay stories by Luci. It's all made up, and everybody in it is an adult.</p><a class="tobar" href="/"><img src="/img/bottles/the-pretty-damned.webp" alt="" loading="lazy"><span><b>Back to the bar</b>There's no way back up. There's a bar, though.</span></a></div></footer>
 <a class="lift" href="#top" hidden></a>
 <dialog id="prof" aria-labelledby="pname"></dialog>
-<script src="links.js"></script><script src="data.js?v=3"></script><script src="site.js?v=3"></script>
+<script src="links.js"></script><script src="data.js?v=4"></script><script src="site.js?v=4"></script>
 <script src="/alive/alive.js?v=1" data-scene="the-pretty-damned" defer></script>
 </body></html>

@@ -7,5 +7,6 @@ window.BOT_LINKS = {
   octavian: "",
   rafe: "",
   thomas: "",
-  king: ""
+  king: "",
+  tobias: ""
 };
