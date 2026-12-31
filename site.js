@@ -56,7 +56,7 @@ addEventListener("hashchange",show);show();
 
 const mb=$(".mood");
 function mood(k){mb.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
- $(".picks").innerHTML=`<p>${MOODS[k][1]}</p><ul>${MEN.filter(m=>m.moods.includes(k)&&!m.last).map(m=>`<li><button data-man="${m.id}"><span class="kh"><i><img src="img/men/${m.id}-face.webp" alt="" loading="lazy"></i></span><span><b>${m.name}</b>${m.hook}</span></button></li>`).join("")}</ul>`}
+ $(".picks").innerHTML=`<p>${MOODS[k][1]}</p><ul>${MEN.filter(m=>m.moods.includes(k)&&!m.last).map(m=>`<li class="${m.id}"><button data-man="${m.id}"><img src="img/men/${m.id}-card.webp" alt="" width="528" height="660" loading="lazy"><span><b>${m.name}</b><em>${m.title}</em>${m.hook}</span></button></li>`).join("")}</ul>`}
 for(const k in MOODS){const b=document.createElement("button");b.dataset.k=k;b.textContent=MOODS[k][0];b.onclick=()=>mood(k);mb.append(b)}mood("laugh");
 
 // The men in the order you'd meet them going down, with a line for every tie

@@ -75,13 +75,13 @@
 #start::before{content:"";position:absolute;inset:0 0 auto;height:var(--th);background:var(--trim) 50% 0/var(--ts) repeat-x;filter:drop-shadow(0 4px 5px #1c2a2077)}
 .mood button{border:0;background:#fbfcf6;box-shadow:0 0 0 1.500px #a8792a,inset 0 0 0 3px #fbfcf6,inset 0 0 0 4px #a8792a66;padding:.7rem 1.250rem}
 .mood button[aria-pressed=true]{background:#22372b;color:#fbeec8;box-shadow:0 0 0 1.500px #a8792a,inset 0 0 0 3px #22372b,inset 0 0 0 4px #d8a94e}
-.picks li{background:#fbfcf6;box-shadow:0 0 0 1px #c9a25a,0 0 0 4px #fbfcf6,0 0 0 5.500px #a8792a,0 10px 22px #22372b33;padding:.85rem 1rem .85rem .7rem}
-.picks ul{gap:1.500rem;padding:0 6px}
-.picks button{grid-template-columns:6rem 1fr}
-.kh{display:block;filter:drop-shadow(1.500px 0 0 #a8792a) drop-shadow(-1.500px 0 0 #a8792a) drop-shadow(0 1.500px 0 #a8792a) drop-shadow(0 -1.500px 0 #a8792a) drop-shadow(0 3px 5px #22372b66)}
-.kh i{display:block;position:relative;overflow:hidden;width:6.200rem;height:7.800rem;background:#1c0504;-webkit-mask:var(--hole) center/100% 100% no-repeat;mask:var(--hole) center/100% 100% no-repeat}
-.picks .kh img{position:absolute;width:10.400rem;height:10.400rem;max-width:none;left:-2.100rem;top:-2.800rem}
-.picks button{grid-template-columns:6.200rem 1fr}
+.picks li{position:relative;overflow:hidden;color:var(--ink);background:var(--pat) 100% 0/var(--ps),var(--bg);box-shadow:0 0 0 1px color-mix(in srgb,var(--hot) 60%,var(--bg)),0 0 0 5px var(--bg),0 0 0 7px var(--hot),0 14px 28px #22372b55}
+.picks ul{gap:2rem;padding:0 7px;margin-top:1.700rem}
+.picks button{display:grid;grid-template-columns:46% 1fr;gap:0;align-items:center;width:100%;min-height:13.500rem;line-height:1.28;-webkit-tap-highlight-color:transparent}
+.picks img{align-self:stretch;width:100%;height:100%;min-height:13.500rem;object-fit:cover;object-position:50% 20%;-webkit-mask:linear-gradient(90deg,#000 70%,transparent);mask:linear-gradient(90deg,#000 70%,transparent)}
+.picks button span{padding:1rem 1rem 1rem .35rem}
+.picks b{font-size:2.700rem;margin:0;background:linear-gradient(180deg,color-mix(in srgb,var(--hot) 35%,#fff),var(--hot) 52%,color-mix(in srgb,var(--hot) 62%,#000) 64%,var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent;padding:.04em 0 .12em}
+.picks em{display:block;font-style:normal;font-weight:600;color:var(--hot);margin:0 0 .45rem}
 
 /* who's tangled up with who */
 .web{background:radial-gradient(40rem 34rem at 30% 40%,#3f6b4f88,transparent 75%),var(--pat) 50% 0/var(--ps),#1b2e24}
