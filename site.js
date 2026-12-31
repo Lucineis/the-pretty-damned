@@ -3,12 +3,12 @@ const HOLE='<svg viewBox="0 0 40 56" aria-hidden="true"><rect x="1.500" y="1.500
 const short=m=>m.id==="king"?"The King":m.name;
 
 $(".strata").innerHTML=MEN.map((m,i)=>`<a class="${m.id}" href="#level-${i+1}" aria-label="Level ${i+1}, ${m.name}"><img src="img/men/${m.id}-eyes.webp" alt=""><b>${short(m)}</b></a>`).join("");
-$("#levels").innerHTML=MEN.map((m,i)=>`<section class="level ${m.id}" id="level-${i+1}" data-n="${i+1}"><div class="face"><img src="img/men/${m.id}.webp" alt="${m.name}, ${m.title}" width="960" height="1440" ${i>1?'loading="lazy"':""}></div><div class="words"><h2>${m.name}</h2><p class="who">${m.title}. Level ${i+1}, ${m.place}.</p><p class="hook">${m.hook}</p><p class="where">${m.place_text}</p><button class="go" data-man="${m.id}">Meet ${m.last?"the King":m.name}</button></div></section>`).join("");
+$("#levels").innerHTML=MEN.map((m,i)=>`<section class="level ${m.id}" id="level-${i+1}" data-n="${i+1}"><div class="face"><img src="img/men/${m.id}.webp" alt="${m.name}, ${m.title}" width="960" height="1440" ${i>1?'loading="lazy"':""}></div><div class="words"><i class="seal" aria-hidden="true">${i+1}</i><i class="c4"></i><h2>${m.name}</h2><p class="who">${m.title}. Level ${i+1}, ${m.place}.</p><p class="hook">${m.hook}</p><div class="view" aria-hidden="true"></div><p class="where">${m.place_text}</p><button class="go" data-man="${m.id}">Meet ${m.last?"the King":m.name}</button></div></section>`).join("");
 
 // The crack under the King's garden. The page forgets Tobias every time you leave. He remembers how often you've been.
 {const c=$("#crack"),box=$("#ninth");c.onclick=()=>{if(box.hidden){let k=0;try{k=+localStorage.getItem("tobias")||0;localStorage.setItem("tobias",k+1)}catch(e){}
   const hi=k?`“Hello. I'm Tobias. You've found me ${k===1?"once":k===2?"twice":k+" times"} before. You won't remember.”`:"“Hello. Oh, my goodness. Can you see me?”",m=NINTH;
-  box.innerHTML=`<section class="level tobias" id="level-9" data-n="9"><div class="face"><img src="img/men/tobias.webp" alt="${m.name}, ${m.title}" width="960" height="1440"></div><div class="words"><h2>${m.name}</h2><p class="who">${m.title}. Level 9, ${m.place}.</p><p class="hook">${hi.replaceAll("'","’")}</p><p class="where">${m.hook} ${m.place_text}</p><button class="go" data-man="tobias">Meet Tobias</button></div></section>`;
+  box.innerHTML=`<section class="level tobias" id="level-9" data-n="9"><div class="face"><img src="img/men/tobias.webp" alt="${m.name}, ${m.title}" width="960" height="1440"></div><div class="words"><i class="seal" aria-hidden="true">9</i><i class="c4"></i><h2>${m.name}</h2><p class="who">${m.title}. Level 9, ${m.place}.</p><p class="hook">${hi.replaceAll("'","’")}</p><p class="where">${m.hook} ${m.place_text}</p><button class="go" data-man="tobias">Meet Tobias</button></div></section>`;
   box.hidden=false;c.setAttribute("aria-expanded","true");at.observe($("#level-9"))}
  $("#level-9").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}}
 
@@ -21,7 +21,7 @@ $("#levels").innerHTML=MEN.map((m,i)=>`<section class="level ${m.id}" id="level-
 // Small button that says how deep you are and takes you back to the top
 const lift=$(".lift");
 new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)lift.hidden=true}).observe($(".hero"));
-const at=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const s=e.target,n=s.dataset.n;lift.hidden=false;lift.className="lift "+(n?(MEN[n-1]||NINTH).id:"dragan");lift.textContent=n==9?"There is no level 9":n?`Level ${n}, go back up`:"Go back up"}},{rootMargin:"-50% 0px -50% 0px"});
+const at=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const s=e.target,n=s.dataset.n;lift.hidden=false;lift.className="lift "+(n?(MEN[n-1]||NINTH).id:"dragan");{const w=n==9?"There is no level 9. Go back up":n?`Level ${n}, go back up`:"Go back up";lift.setAttribute("aria-label",w);lift.title=w;lift.innerHTML=`<span><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M2 10l8-8 8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg>${n?n==9?"?":n:""}</span>`}}},{rootMargin:"-50% 0px -50% 0px"});
 document.querySelectorAll(".level,.part").forEach(s=>at.observe(s));
 
 // The girls' pictures: any of .jpg .png .webp .jpeg works. The keyhole stays until one is found.
@@ -56,7 +56,7 @@ addEventListener("hashchange",show);show();
 
 const mb=$(".mood");
 function mood(k){mb.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
- $(".picks").innerHTML=`<p>${MOODS[k][1]}</p><ul>${MEN.filter(m=>m.moods.includes(k)&&!m.last).map(m=>`<li><button data-man="${m.id}"><img src="img/men/${m.id}-face.webp" alt="" loading="lazy"><span><b>${m.name}</b>${m.hook}</span></button></li>`).join("")}</ul>`}
+ $(".picks").innerHTML=`<p>${MOODS[k][1]}</p><ul>${MEN.filter(m=>m.moods.includes(k)&&!m.last).map(m=>`<li><button data-man="${m.id}"><span class="kh"><i><img src="img/men/${m.id}-face.webp" alt="" loading="lazy"></i></span><span><b>${m.name}</b>${m.hook}</span></button></li>`).join("")}</ul>`}
 for(const k in MOODS){const b=document.createElement("button");b.dataset.k=k;b.textContent=MOODS[k][0];b.onclick=()=>mood(k);mb.append(b)}mood("laugh");
 
 // The men in the order you'd meet them going down, with a line for every tie
