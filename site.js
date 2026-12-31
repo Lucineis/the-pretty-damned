@@ -12,11 +12,14 @@ $("#levels").innerHTML=MEN.map((m,i)=>`<section class="level ${m.id}" id="level-
   box.hidden=false;c.setAttribute("aria-expanded","true");at.observe($("#level-9"))}
  $("#level-9").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}}
 
+// On a phone the words sit under the painting, so after a tap bring them up into view
+const toView=box=>{if(innerWidth>859)return;const r=box.getBoundingClientRect(),d=Math.min(r.bottom-innerHeight+96,r.top-12);if(d>0)scrollBy({top:d,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
+
 // The map: each level is a strip of the painting, and these are where the strips start, out of 1536
 {const Y=[4,176,332,494,696,868,1054,1256,1532],box=$(".tier"),tiers=$(".tiers"),name=m=>m.last?"the King":m.name;
  const go=i=>{const m=MEN[i];tiers.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-pressed",k===i));box.className="tier "+m.id;
   box.innerHTML=`<p class="n">Level ${i+1}</p><h3>${m.place}</h3><p>${m.place_text}</p><button class="go" data-man="${m.id}">Meet ${name(m)}</button>`};
- MEN.forEach((m,i)=>{const b=document.createElement("button");b.style.top=Y[i]/15.36+"%";b.style.height=(Y[i+1]-Y[i]-4)/15.36+"%";b.setAttribute("aria-label",`Level ${i+1}, ${m.place}`);b.onclick=()=>go(i);tiers.append(b)});go(0)}
+ MEN.forEach((m,i)=>{const b=document.createElement("button");b.style.top=Y[i]/15.36+"%";b.style.height=(Y[i+1]-Y[i]-4)/15.36+"%";b.setAttribute("aria-label",`Level ${i+1}, ${m.place}`);b.onclick=()=>{go(i);toView(box)};tiers.append(b)});go(0)}
 
 // Small button that says how deep you are and takes you back to the top
 const lift=$(".lift");

@@ -175,7 +175,7 @@ dialog::backdrop{background:#140302cc}
 @media(hover:hover){.tiers button:hover:not([aria-pressed=true]){box-shadow:inset 0 0 0 2px #ffd08a99}}
 .tier{background:var(--bg);color:var(--ink);padding:1.1rem 1.3rem 1.3rem;box-shadow:0 0 0 2px var(--hot),0 14px 34px #0009;width:100%;max-width:36rem;margin:auto;line-height:1.38}
 .tier .n{font-weight:600;color:var(--hot)}.tier h3{font-size:2.3rem;color:var(--hot);margin:.1rem 0 .5rem}.tier .go{margin-top:.9rem;padding:.6rem 1.2rem}
-@media(max-width:859px){.tier{position:sticky;bottom:.6rem;z-index:3}}
+
 @media(min-width:860px){.shaft{grid-template-columns:minmax(0,34rem) 1fr;gap:3.4rem;align-items:center}.tier{padding:2rem 2.1rem 2.2rem}.tier h3{font-size:3.4rem}}
 @media(prefers-reduced-motion:reduce){.sparks{display:none}}
 
