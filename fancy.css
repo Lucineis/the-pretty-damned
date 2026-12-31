@@ -129,3 +129,4 @@ body .charm.left{align-items:flex-end!important;left:auto!important;right:1.250r
  .strata{padding:0 0 0 5px}
 }
 @media(prefers-reduced-motion:reduce){.crest .lit{animation:none}.fx{display:none}}
+body .charm.left>:not(svg){position:relative;left:auto;right:0;transform:none;margin:0;width:max-content;max-width:8.500rem;align-self:flex-end;flex:none}
