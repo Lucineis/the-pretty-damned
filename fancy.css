@@ -141,3 +141,5 @@ body .charm.left>:not(svg){position:relative;left:auto;right:0;transform:none;ma
 .king .words h2,.king .info h2{background-image:linear-gradient(180deg,#fff3cc,#f3d28a 50%,#c08a35 62%,#ffe6ad)}
 .mood button{background:#20382a;color:#ecf4e6;border-color:#f3d28a;box-shadow:0 0 0 1.500px #a8792a,inset 0 0 0 3px #20382a,inset 0 0 0 4px #a8792a66}.mood button[aria-pressed=true]{background:#f3d28a;color:#14271c;box-shadow:0 0 0 1.500px #a8792a,inset 0 0 0 3px #f3d28a,inset 0 0 0 4px #7d540a}
 .door.king{color:#ecf4e6}.king .info .quote{background:#20382a}
+/* the crack is dark too, so it's the lamp that gives it away */
+#crack{background:var(--pat) 50% 0/var(--ps),#13261c}#crack path:not(.glow){fill:#020604}#crack .glow{stroke:#ffb648}#crack:focus-visible{outline-color:#ffd27a}
