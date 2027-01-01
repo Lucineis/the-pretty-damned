@@ -85,4 +85,4 @@ window.NINTH={id:"tobias",name:"Tobias",title:"The Forgotten",age:41,place:"Lost
  house:["Agatha, a goddess who's a foot tall now and does the filing","Lord Wobbles, a nine-foot imaginary friend with lovely manners","The Moths, who eat whatever nobody remembers","Toast, a flamethrower somebody left on a bus"],
  ties:{dragan:"Sets out one cup too many every morning, and gets cross about it.",rocco:"Keeps a seat empty in the front row. Couldn't tell you why.",solomon:"Once made a very good lamp for somebody. Can't think who.",remiel:"Has a green scarf that he won't throw out. It isn't his.",octavian:"Pays “T.” a shilling every quarter. It's driving him mad.",rafe:"His hounds wag their tails at nobody.",thomas:"Reports one man missing every morning.",king:"Has an empty chair at his table. He hates it."}};
 // The painted places that are ready. Each one is img/places/<name>.webp
-window.PLACES=["dragan", "rocco", "solomon", "remiel"];
+window.PLACES=["dragan", "rocco", "solomon", "remiel", "octavian", "rafe", "thomas", "king"];
