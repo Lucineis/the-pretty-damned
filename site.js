@@ -1,14 +1,15 @@
 const $=(s,r=document)=>r.querySelector(s),by=id=>[...MEN,NINTH].find(m=>m.id===id);
 const HOLE='<svg viewBox="0 0 40 56" aria-hidden="true"><rect x="1.500" y="1.500" width="37" height="53" fill="none" stroke="currentColor" stroke-width="3"/><g class="slot"><path fill="currentColor" d="M20 14a7 7 0 0 1 3.500 13L27 43H13l3.500-16A7 7 0 0 1 20 14z"/></g></svg>';
+const shot=m=>(window.PLACES||[]).includes(m.id)?`<div class="shot"><img src="img/places/${m.id}.webp" alt="${m.place}" width="1080" height="720" loading="lazy"></div>`:"";
 const short=m=>m.id==="king"?"The King":m.name;
 
 $(".strata").innerHTML=MEN.map((m,i)=>`<a class="${m.id}" href="#level-${i+1}" aria-label="Level ${i+1}, ${m.name}"><img src="img/men/${m.id}-eyes.webp" alt=""><b>${short(m)}</b></a>`).join("");
-$("#levels").innerHTML=MEN.map((m,i)=>`<section class="level ${m.id}" id="level-${i+1}" data-n="${i+1}"><div class="face"><img src="img/men/${m.id}.webp" alt="${m.name}, ${m.title}" width="960" height="1440" ${i>1?'loading="lazy"':""}></div><div class="words"><i class="seal" aria-hidden="true">${i+1}</i><i class="c4"></i><h2>${m.name}</h2><p class="who">${m.title}. <span>Level ${i+1}, ${m.place}.</span></p><p class="hook">${m.hook}</p><div class="view" aria-hidden="true"></div><p class="where">${m.place_text}</p><button class="go" data-man="${m.id}">Meet ${m.last?"the King":m.name}</button></div></section>`).join("");
+$("#levels").innerHTML=MEN.map((m,i)=>`<section class="level ${m.id}" id="level-${i+1}" data-n="${i+1}"><div class="face"><img src="img/men/${m.id}.webp" alt="${m.name}, ${m.title}" width="960" height="1440" ${i>1?'loading="lazy"':""}></div><div class="words"><i class="seal" aria-hidden="true">${i+1}</i><i class="c4"></i><h2>${m.name}</h2><p class="who">${m.title}. <span>Level ${i+1}, ${m.place}.</span></p><p class="hook">${m.hook}</p>${shot(m)||'<div class="view" aria-hidden="true"></div>'}<p class="where">${m.place_text}</p><button class="go" data-man="${m.id}">Meet ${m.last?"the King":m.name}</button></div></section>`).join("");
 
 // The crack under the King's garden. The page forgets Tobias every time you leave. He remembers how often you've been.
 {const c=$("#crack"),box=$("#ninth");c.onclick=()=>{if(box.hidden){let k=0;try{k=+localStorage.getItem("tobias")||0;localStorage.setItem("tobias",k+1)}catch(e){}
   const hi=k?`“Hello. I'm Tobias. You've found me ${k===1?"once":k===2?"twice":k+" times"} before. You won't remember.”`:"“Hello. Oh, my goodness. Can you see me?”",m=NINTH;
-  box.innerHTML=`<section class="level tobias" id="level-9" data-n="9"><div class="face"><img src="img/men/tobias.webp" alt="${m.name}, ${m.title}" width="960" height="1440"></div><div class="words"><i class="seal" aria-hidden="true">9</i><i class="c4"></i><h2>${m.name}</h2><p class="who">${m.title}. <span>Level 9, ${m.place}.</span></p><p class="hook">${hi.replaceAll("'","’")}</p><p class="where">${m.hook} ${m.place_text}</p><button class="go" data-man="tobias">Meet Tobias</button></div></section>`;
+  box.innerHTML=`<section class="level tobias" id="level-9" data-n="9"><div class="face"><img src="img/men/tobias.webp" alt="${m.name}, ${m.title}" width="960" height="1440"></div><div class="words"><i class="seal" aria-hidden="true">9</i><i class="c4"></i><h2>${m.name}</h2><p class="who">${m.title}. <span>Level 9, ${m.place}.</span></p><p class="hook">${hi.replaceAll("'","’")}</p>${shot(m)}<p class="where">${m.hook} ${m.place_text}</p><button class="go" data-man="tobias">Meet Tobias</button></div></section>`;
   box.hidden=false;c.setAttribute("aria-expanded","true");at.observe($("#level-9"))}
  $("#level-9").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}}
 
@@ -18,7 +19,7 @@ const toView=box=>{if(innerWidth>859)return;const r=box.getBoundingClientRect(),
 // The map: each level is a strip of the painting, and these are where the strips start, out of 1536
 {const Y=[4,176,332,494,696,868,1054,1256,1532],box=$(".tier"),tiers=$(".tiers"),name=m=>m.last?"the King":m.name;
  const go=i=>{const m=MEN[i];tiers.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-pressed",k===i));box.className="tier "+m.id;
-  box.innerHTML=`<p class="n">Level ${i+1}</p><h3>${m.place}</h3><p>${m.place_text}</p><button class="go" data-man="${m.id}">Meet ${name(m)}</button>`};
+  box.innerHTML=`<p class="n">Level ${i+1}</p><h3>${m.place}</h3>${shot(m)}<p>${m.place_text}</p><button class="go" data-man="${m.id}">Meet ${name(m)}</button>`};
  MEN.forEach((m,i)=>{const b=document.createElement("button");b.style.top=Y[i]/15.36+"%";b.style.height=(Y[i+1]-Y[i]-4)/15.36+"%";b.setAttribute("aria-label",`Level ${i+1}, ${m.place}`);b.onclick=()=>{go(i);toView(box)};tiers.append(b)});go(0)}
 
 // Small button that says how deep you are and takes you back to the top
@@ -48,7 +49,7 @@ function show(){const m=by(location.hash.slice(1));if(!m){dlg.open&&dlg.close();
  ${link?`<a class="go" href="${encodeURI(link)}" target="_blank" rel="noopener">Play ${m.last?"the King":m.name}</a>`:""}
  <p class="quote">“${m.quote.replaceAll("'","’")}”</p>
 
- <h3>${m.place}</h3><p class="about">${m.ninth?`He's on level nine, which isn't there, and his key's ${m.key}.`:`His gate's on level ${n}, and his key's ${m.key}.`} You'll also meet:</p><ul class="house">${m.house.map(h=>`<li>${h}</li>`).join("")}</ul>
+ <h3>${m.place}</h3>${shot(m)}<p class="about">${m.ninth?`He's on level nine, which isn't there, and his key's ${m.key}.`:`His gate's on level ${n}, and his key's ${m.key}.`} You'll also meet:</p><ul class="house">${m.house.map(h=>`<li>${h}</li>`).join("")}</ul>
  <h3>${m.ninth?"The ones who forgot him":"Tangled up with"}</h3>${ties(m)}${also(m)}
  <button class="copy">Copy the link to this page</button></div></div>`;
  if(!dlg.open){home=scrollY;dlg.showModal()}dlg.scrollTop=0;document.title=m.name+" | The Pretty Damned"}
