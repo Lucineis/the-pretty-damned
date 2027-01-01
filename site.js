@@ -3,7 +3,7 @@ const HOLE='<svg viewBox="0 0 40 56" aria-hidden="true"><rect x="1.500" y="1.500
 const shot=m=>(window.PLACES||[]).includes(m.id)?`<div class="shot"><img src="img/places/${m.id}.webp" alt="${m.place}" width="1080" height="720" loading="lazy"></div>`:"";
 const short=m=>m.id==="king"?"The King":m.name;
 
-$(".strata").innerHTML=MEN.map((m,i)=>`<a class="${m.id}" href="#level-${i+1}" aria-label="Level ${i+1}, ${m.name}"><img src="img/men/${m.id}-eyes.webp" alt=""><b>${short(m)}</b></a>`).join("");
+$(".strata").innerHTML=MEN.map((m,i)=>`<a class="${m.id}" href="#level-${i+1}" aria-label="Level ${i+1}, ${m.name}"><img src="img/men/${m.id}-eyes.webp" srcset="img/men/${m.id}-eyes.webp 780w, img/men/${m.id}-eyes-xl.webp 1560w" sizes="(min-width:1000px) 1500px, 200px" alt=""><b>${short(m)}</b></a>`).join("");
 $("#levels").innerHTML=MEN.map((m,i)=>`<section class="level ${m.id}" id="level-${i+1}" data-n="${i+1}"><div class="face"><img src="img/men/${m.id}.webp" alt="${m.name}, ${m.title}" width="960" height="1440" ${i>1?'loading="lazy"':""}></div><div class="words"><i class="seal" aria-hidden="true">${i+1}</i><i class="c4"></i><h2>${m.name}</h2><p class="who">${m.title}. <span>Level ${i+1}, ${m.place}.</span></p><p class="hook">${m.hook}</p>${shot(m)||'<div class="view" aria-hidden="true"></div>'}<p class="where">${m.place_text}</p><button class="go" data-man="${m.id}">Meet ${m.last?"the King":m.name}</button></div></section>`).join("");
 
 // The crack under the King's garden. The page forgets Tobias every time you leave. He remembers how often you've been.

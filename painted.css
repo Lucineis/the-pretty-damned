@@ -107,3 +107,20 @@ dialog .info .quote.quote{background:linear-gradient(color-mix(in srgb,var(--wal
 /* a real picture of every place */
 .shot{margin:1.2rem -.7rem 0;box-shadow:0 0 0 1px #0a0304,0 0 0 4px var(--edge),0 0 0 5px #0a0304,0 10px 26px #000a}.shot img{display:block;width:100%;height:auto}
 .tier .shot{margin:.5rem -.3rem .9rem}dialog .info>.shot{margin-top:1.1rem}
+
+/* crisp painted walls for big screens, phones keep the small ones */
+@media(min-width:1000px){
+.level.dragan,dialog.dragan{--f1:url(img/frames/dragan-top-xl.webp);--f2:url(img/frames/dragan-mid-xl.webp);--f3:url(img/frames/dragan-bot-xl.webp)}
+.level.rocco,dialog.rocco{--f1:url(img/frames/rocco-top-xl.webp);--f2:url(img/frames/rocco-mid-xl.webp);--f3:url(img/frames/rocco-bot-xl.webp)}
+.level.solomon,dialog.solomon{--f1:url(img/frames/solomon-top-xl.webp);--f2:url(img/frames/solomon-mid-xl.webp);--f3:url(img/frames/solomon-bot-xl.webp)}
+.level.remiel,dialog.remiel{--f1:url(img/frames/remiel-top-xl.webp);--f2:url(img/frames/remiel-mid-xl.webp);--f3:url(img/frames/remiel-bot-xl.webp)}
+.level.octavian,dialog.octavian{--f1:url(img/frames/octavian-top-xl.webp);--f2:url(img/frames/octavian-mid-xl.webp);--f3:url(img/frames/octavian-bot-xl.webp)}
+.level.rafe,dialog.rafe{--f1:url(img/frames/rafe-top-xl.webp);--f2:url(img/frames/rafe-mid-xl.webp);--f3:url(img/frames/rafe-bot-xl.webp)}
+.level.thomas,dialog.thomas{--f1:url(img/frames/thomas-top-xl.webp);--f2:url(img/frames/thomas-mid-xl.webp);--f3:url(img/frames/thomas-bot-xl.webp)}
+.level.king,dialog.king{--f1:url(img/frames/king-top-xl.webp);--f2:url(img/frames/king-mid-xl.webp);--f3:url(img/frames/king-bot-xl.webp)}
+.level.tobias,dialog.tobias{--f1:url(img/frames/tobias-top-xl.webp);--f2:url(img/frames/tobias-mid-xl.webp);--f3:url(img/frames/tobias-bot-xl.webp)}
+.intro.intro{--f1:url(img/frames/gates-top-xl.webp);--f2:url(img/frames/gates-mid-xl.webp);--f3:url(img/frames/gates-bot-xl.webp)}
+#start{--f1:url(img/frames/king-top-xl.webp);--f2:url(img/frames/king-mid-xl.webp);--f3:url(img/frames/king-bot-xl.webp)}
+#web{--f1:url(img/frames/tangle-top-xl.webp);--f2:url(img/frames/tangle-mid-xl.webp);--f3:url(img/frames/tangle-bot-xl.webp)}
+#secrets{--f1:url(img/frames/doors-top-xl.webp);--f2:url(img/frames/doors-mid-xl.webp);--f3:url(img/frames/doors-bot-xl.webp)}
+}
