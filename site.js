@@ -1,6 +1,8 @@
 const $=(s,r=document)=>r.querySelector(s),by=id=>[...MEN,NINTH].find(m=>m.id===id);
 const HOLE='<svg viewBox="0 0 40 56" aria-hidden="true"><rect x="1.500" y="1.500" width="37" height="53" fill="none" stroke="currentColor" stroke-width="3"/><g class="slot"><path fill="currentColor" d="M20 14a7 7 0 0 1 3.500 13L27 43H13l3.500-16A7 7 0 0 1 20 14z"/></g></svg>';
 const shot=m=>(window.PLACES||[]).includes(m.id)?`<div class="shot"><img src="img/places/${m.id}.webp" alt="${m.place}" width="1080" height="720" loading="lazy"></div>`:"";
+// His own moving banner: the big sharp one on a computer, the small one on a phone
+const banner=m=>{const f=`img/banners/${m.id}${matchMedia("(min-width:1000px)").matches?"-xl":""}`,calm=matchMedia("(prefers-reduced-motion:reduce)").matches;return `<div class="banner"><video src="${f}.mp4" poster="${f}.webp" width="960" height="320" muted loop playsinline ${calm?"controls":"autoplay"} aria-label="${m.name}'s animated banner"></video></div>`};
 const short=m=>m.id==="king"?"The King":m.name;
 
 $(".strata").innerHTML=MEN.map((m,i)=>`<a class="${m.id}" href="#level-${i+1}" aria-label="Level ${i+1}, ${m.name}"><img src="img/men/${m.id}-eyes.webp" srcset="img/men/${m.id}-eyes.webp 780w, img/men/${m.id}-eyes-xl.webp 1560w" sizes="(min-width:1000px) 1500px, 200px" alt=""><b>${short(m)}</b></a>`).join("");
@@ -42,7 +44,7 @@ const dlg=$("#prof");let home=0;
 function show(){const m=by(location.hash.slice(1));if(!m){dlg.open&&dlg.close();return}
  const link=(window.BOT_LINKS||{})[m.id],n=m.ninth?9:MEN.indexOf(m)+1;
  dlg.className=m.id;
- dlg.innerHTML=`<div class="bar"><button class="close">Close</button></div><div class="prof"><div class="pic"><img src="img/men/${m.id}.webp" alt="${m.name}"></div><div class="info">
+ dlg.innerHTML=`<div class="bar"><button class="close">Close</button></div><div class="prof">${banner(m)}<div class="pic"><img src="img/men/${m.id}.webp" alt="${m.name}"></div><div class="info">
  <h2 id="pname" tabindex="-1" autofocus>${m.name}</h2><p class="sub">${m.title}. Looks ${m.age}.</p><p class="hook">${m.hook}</p><p class="about">${m.about}</p>
  ${m.last?'<p class="warn">Play him last. His story gives away what he did to everybody else.</p>':""}
  ${m.ninth?'<p class="warn">Play him after the King. He gives away the King\'s biggest secret.</p>':""}
@@ -55,7 +57,7 @@ function show(){const m=by(location.hash.slice(1));if(!m){dlg.open&&dlg.close();
  if(!dlg.open){home=scrollY;dlg.showModal()}dlg.scrollTop=0;document.title=m.name+" | The Pretty Damned"}
 dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest(".close"))dlg.close();
  const c=e.target.closest(".copy");if(c){const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>c.textContent="Link copied",()=>prompt("Copy this link:",u))}});
-dlg.addEventListener("close",()=>{document.title="The Pretty Damned";if(by(location.hash.slice(1)))history.replaceState(null,"",location.pathname+location.search);scrollTo({top:home,behavior:"instant"})});
+dlg.addEventListener("close",()=>{dlg.querySelector("video")?.pause();document.title="The Pretty Damned";if(by(location.hash.slice(1)))history.replaceState(null,"",location.pathname+location.search);scrollTo({top:home,behavior:"instant"})});
 addEventListener("hashchange",show);show();
 
 const mb=$(".mood");

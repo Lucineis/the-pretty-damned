@@ -124,3 +124,8 @@ dialog .info .quote.quote{background:linear-gradient(color-mix(in srgb,var(--wal
 #web{--f1:url(img/frames/tangle-top-xl.webp);--f2:url(img/frames/tangle-mid-xl.webp);--f3:url(img/frames/tangle-bot-xl.webp)}
 #secrets{--f1:url(img/frames/doors-top-xl.webp);--f2:url(img/frames/doors-mid-xl.webp);--f3:url(img/frames/doors-bot-xl.webp)}
 }
+
+/* his own banner: across the top on a computer, under his picture on a phone */
+dialog .banner{background:#0a0304;line-height:0;border-bottom:1px solid #0a0304}dialog .banner video{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover}
+@media(max-width:799px){.prof{display:flex;flex-direction:column}.prof>.pic{order:-1}}
+@media(min-width:800px){.prof>.banner{grid-column:1/-1}}
