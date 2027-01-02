@@ -50,6 +50,7 @@ function show(){const m=by(location.hash.slice(1));if(!m){dlg.open&&dlg.close();
  ${m.ninth?'<p class="warn">Play him after the King. He gives away the King\'s biggest secret.</p>':""}
  ${link?`<a class="go" href="${encodeURI(link)}" target="_blank" rel="noopener">Play ${m.last?"the King":m.name}</a>`:""}
  <p class="quote">“${m.quote.replaceAll("'","’")}”</p>
+ <div class="inpic"><img src="img/men/${m.id}.webp" alt="" width="960" height="1440" loading="lazy"></div>
 
  <h3>${m.place}</h3>${shot(m)}<p class="about">${m.ninth?`He's on level nine, which isn't there, and his key's ${m.key}.`:`His gate's on level ${n}, and his key's ${m.key}.`} You'll also meet:</p><ul class="house">${m.house.map(h=>`<li>${h}</li>`).join("")}</ul>
  <h3>${m.ninth?"The ones who forgot him":"Tangled up with"}</h3>${ties(m)}${also(m)}

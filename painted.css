@@ -125,7 +125,19 @@ dialog .info .quote.quote{background:linear-gradient(color-mix(in srgb,var(--wal
 #secrets{--f1:url(img/frames/doors-top-xl.webp);--f2:url(img/frames/doors-mid-xl.webp);--f3:url(img/frames/doors-bot-xl.webp)}
 }
 
-/* his own banner: across the top on a computer, under his picture on a phone */
-dialog .banner{background:#0a0304;line-height:0;border-bottom:1px solid #0a0304}dialog .banner video{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover}
-@media(max-width:799px){.prof{display:flex;flex-direction:column}.prof>.pic{order:-1}}
-@media(min-width:800px){.prof>.banner{grid-column:1/-1}}
+/* his own banner gets the top of the page to itself, with plain dark around it */
+dialog .bar{height:auto;background:#0a0304;border-bottom:1px solid var(--edge)}
+.prof>.banner{line-height:0;padding:1.5rem .8rem 2.4rem;background:radial-gradient(ellipse 75% 60% at 50% 45%,color-mix(in srgb,var(--hot) 26%,#0a0304),#0a0304 100%)}
+.banner video{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;box-shadow:0 0 26px color-mix(in srgb,var(--hot) 45%,transparent),0 12px 30px #000}
+.inpic{display:none}
+@media(max-width:799px){
+ /* on a phone his big picture moves down into the wall, so the same face isn't there twice in a row, and the banner says his name */
+ .prof>.pic{display:none}.prof>.banner{padding-inline:.5rem}
+ dialog .info h2{position:absolute;width:1px!important;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+ dialog .info .sub{font-size:1.25rem;margin-top:0}
+ dialog .info>.inpic{display:block;width:min(100% - 5.6rem,24rem);margin:5.2rem auto 2.6rem!important;padding:8px;position:relative;background:var(--metal);box-shadow:0 0 0 2px #0a0304,0 0 0 4px var(--edge),0 0 0 6px #0a0304,0 14px 40px #000c}
+ .inpic img{display:block;width:100%;height:auto;outline:2px solid #0a0304;outline-offset:-1px}
+ .inpic::after{content:"";position:absolute;left:50%;top:-3.5rem;width:9.2rem;height:3.8rem;margin-left:-4.6rem;background:var(--crest) 50% 100%/contain no-repeat;filter:drop-shadow(0 4px 6px #000c)}
+}
+@media(min-width:800px){.prof>.banner{grid-column:1/-1;padding:1.8rem 2.2rem 2.6rem}.prof>.pic{top:3rem;height:calc(100dvh - 3rem)}}
+@media(max-width:799px){dialog.king .info>*{width:min(74%,27rem)}dialog.tobias .info>*{width:min(64%,27rem)}}
